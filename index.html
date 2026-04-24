@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Medicine Reminder</title>
+  <style>
+    body { margin:0; font-family:"Segoe UI",Arial,sans-serif; }
+    section { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:40px; }
+    h1,h2 { margin:20px 0; letter-spacing:2px; }
+    button {
+      background:#2563eb; color:white; padding:16px 32px; border:none;
+      border-radius:12px; cursor:pointer; font-size:20px; margin:15px;
+    }
+    .splash {
+      background:linear-gradient(rgba(15,23,42,0.7),rgba(30,41,59,0.7)),
+                 url('https://images.unsplash.com/photo-1588776814546-ec7e5f9d3c9d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+      background-size:cover; color:#f1f5f9;
+    }
+    .menu { background:#fff; color:#2563eb; }
+    .card {
+      background:#2563eb; color:white; padding:30px; border-radius:12px;
+      margin:20px; font-size:22px; width:300px; cursor:pointer;
+    }
+    .feature {
+      background:linear-gradient(rgba(255,255,255,0.8),rgba(255,255,255,0.8)),
+                 url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+      background-size:cover; color:#111;
+    }
+    .critical { color:#f87171; font-weight:bold; }
+    .normal { color:#34d399; font-weight:bold; }
+  </style>
+</head>
+<body>
+
+  <!-- Splash Page -->
+  <section class="splash">
+    <div style="font-size:100px;">💊</div>
+    <h1>SMART MEDICINE REMINDER</h1>
+    <p>Elder‑adaptive care system with EHR history, dual‑tier escalation, and synchronized inventory.</p>
+    <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Open Dashboard</button>
+  </section>
+
+  <!-- Dashboard Menu -->
+  <section id="menu" class="menu">
+    <h2>Care Dashboard</h2>
+    <div class="card" onclick="document.getElementById('scan').scrollIntoView({behavior:'smooth'})">📸 Scan Medicine</div>
+    <div class="card" onclick="document.getElementById('settings').scrollIntoView({behavior:'smooth'})">⚙️ Settings</div>
+    <div class="card" onclick="document.getElementById('history').scrollIntoView({behavior:'smooth'})">📜 EHR History</div>
+    <div class="card" onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})">📦 Inventory</div>
+    <div class="card" onclick="document.getElementById('critical').scrollIntoView({behavior:'smooth'})">❤️ Critical Medicine</div>
+    <div class="card" onclick="document.getElementById('day').scrollIntoView({behavior:'smooth'})">☀️ Day Dose</div>
+    <div class="card" onclick="document.getElementById('night').scrollIntoView({behavior:'smooth'})">🌙 Night Dose</div>
+    <div class="card" onclick="document.getElementById('guardian').scrollIntoView({behavior:'smooth'})">📞 Guardian Number</div>
+    <div class="card" onclick="document.getElementById('prescription').scrollIntoView({behavior:'smooth'})">📑 Doctor Prescription Upload</div>
+    <div class="card" onclick="document.getElementById('extraHistory').scrollIntoView({behavior:'smooth'})">📜 Extra History</div>
+  </section>
+
+  <!-- Feature Sections -->
+  <section id="scan" class="feature">
+    <h2>📸 Scan Medicine</h2>
+    <p>Simulated detection with logs and verification.</p>
+  </section>
+
+  <section id="settings" class="feature">
+    <h2>⚙️ Settings</h2>
+    <input id="phone" placeholder="Guardian Phone">
+    <button onclick="savePhone()">Save</button>
+  </section>
+
+  <section id="history" class="feature">
+    <h2>📜 EHR History</h2>
+    <ul id="logs"></ul>
+  </section>
+
+  <section id="inventory" class="feature">
+    <h2>📦 Inventory</h2>
+    <p id="count">Pills Left: 10</p>
+    <p id="tier">Status: <span class="normal">Normal Medicine</span></p>
+  </section>
+
+  <section id="critical" class="feature">
+    <h2>❤️ Critical Medicine</h2>
+    <button onclick="alert('Critical Medicine Alert ❤️ - Please take immediately!')">Trigger Alert</button>
+  </section>
+
+  <section id="day" class="feature">
+    <h2>☀️ Day Dose</h2>
+    <button onclick="alert('☀️ Day Dose Reminder - Take your morning medicine.')">Remind</button>
+  </section>
+
+  <section id="night" class="feature">
+    <h2>🌙 Night Dose</h2>
+    <button onclick="alert('🌙 Night Dose Reminder - Take your evening medicine.')">Remind</button>
+  </section>
+
+  <section id="guardian" class="feature">
+    <h2>📞 Guardian Number</h2>
+    <button onclick="showGuardian()">Show Guardian</button>
+  </section>
+
+  <section id="prescription" class="feature">
+    <h2>📑 Doctor Prescription Upload</h2>
+    <input type="file" id="prescriptionFile">
+    <button onclick="uploadPrescription()">Upload</button>
+    <p id="prescriptionStatus"></p>
+  </section>
+
+  <section id="extraHistory" class="feature">
+    <h2>📜 Extra History</h2>
+    <ul id="extraLogs"></ul>
+  </section>
+
+  <script>
+    function savePhone() {
+      const phone = document.getElementById("phone").value;
+      localStorage.setItem("phone", phone);
+      alert("Saved Guardian Phone: " + phone);
+    }
+    function showGuardian() {
+      let phone = localStorage.getItem("phone") || "Not set";
+      alert("Guardian Number: " + phone);
+    }
+    function uploadPrescription() {
+      const fileInput = document.getElementById("prescriptionFile");
+      if (fileInput.files.length > 0) {
+        const fileName = fileInput.files[0].name;
+        localStorage.setItem("prescription", fileName);
+        document.getElementById("prescriptionStatus").innerText = "Uploaded: " + fileName;
+      } else {
+        alert("Please select a file to upload.");
+      }
+    }
+  </script>
+</body>
+</html>
